@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Séance</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#050505">
+<style>
+@font-face{font-family:CP;src:url(f/chakra-petch-700.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:JB;src:url(f/jetbrains-mono-500.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:JB;src:url(f/jetbrains-mono-700.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+ --bg:#050505;--surf:#0E0E10;--surf2:#17171A;--bord:#2E2E34;
+ --t1:#F5F5F2;--t2:#A3A3AD;--t3:#686873;
+ --acc:#3FD2F2;--accfg:#031016;--ok:#22E584;--al:#FF3B1F;
+ color-scheme:dark;
+ --sp2:8px;--sp3:12px;--sp4:16px;--sp6:24px;
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg)}
+body{color:var(--t1);font-family:JB,ui-monospace,monospace;font-weight:500;font-size:14px;line-height:1.35;
+ -webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
+button,input,textarea{font:inherit;color:inherit;border:0;background:none}
+.num{font-family:CP,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.lbl{font-family:JB;font-weight:700;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t2)}
+.lbl.s{font-size:.58rem;color:var(--t3);letter-spacing:.1em}
+h2{font-family:CP,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.15;text-transform:uppercase}
+[hidden]{display:none!important}
+
+.app{display:flex;flex-direction:column;min-height:100dvh;max-width:560px;margin:0 auto}
+.view{flex:1;padding:0 max(12px,env(safe-area-inset-left,0px)) 96px max(12px,env(safe-area-inset-right,0px))}
+.view.p0{padding-left:0;padding-right:0}
+.pad{padding:0 max(12px,env(safe-area-inset-left,0px)) 0 max(12px,env(safe-area-inset-right,0px))}
+
+/* NAV */
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--surf);border-top:1px solid var(--bord);
+ padding-bottom:env(safe-area-inset-bottom,0px);z-index:40;max-width:560px;margin:0 auto}
+.nv{flex:1;padding:11px 2px 10px;text-align:center;font-family:JB;font-weight:700;font-size:.52rem;
+ letter-spacing:.1em;color:var(--t3);text-transform:uppercase;border-top:2px solid transparent;margin-top:-1px}
+.nv.on{color:var(--acc);border-top-color:var(--acc)}
+
+/* BLOCS */
+.card{background:var(--surf);border:1px solid var(--bord);padding:var(--sp3)}
+.card+.card{margin-top:9px}
+.card.act{border-left:4px solid var(--acc);background:var(--surf2)}
+.btn{min-height:52px;width:100%;background:var(--acc);color:var(--accfg);border:2px solid var(--acc);
+ font-family:CP,sans-serif;font-weight:700;font-size:.9375rem;letter-spacing:.08em;text-transform:uppercase;
+ display:flex;align-items:center;justify-content:center;margin:10px 0}
+.btn.gh{background:transparent;color:var(--t2);border-color:var(--bord);min-height:44px;font-size:.78rem}
+.btn[disabled]{opacity:.45}
+.dr{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--bord)}
+.dr:last-child{border-bottom:0}
+.dr .v{font-family:JB;font-weight:700;font-size:1.125rem;font-variant-numeric:tabular-nums;color:var(--t1)}
+.bad{display:inline-flex;align-items:center;padding:4px 8px;border:1px solid currentColor;
+ font-family:JB;font-weight:700;font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase}
+.sec{font-family:JB;font-weight:700;font-size:.58rem;letter-spacing:.14em;color:var(--t3);
+ text-transform:uppercase;margin:16px 0 7px;display:flex;align-items:center;gap:8px}
+.sec::after{content:"";flex:1;height:1px;background:var(--bord)}
+
+/* ACCUEIL */
+.hero{height:320px;position:relative;border-bottom:2px solid var(--acc);
+ background:url(ill_hero.jpg) center 18%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(5,5,5,.62) 0%,rgba(5,5,5,0) 30%,rgba(5,5,5,.4) 64%,#050505 100%)}
+.htop{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:2;
+ display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hbot{position:absolute;bottom:13px;left:12px;right:12px;z-index:2}
+.hbot .n{font-family:CP,sans-serif;font-weight:700;font-size:2.5rem;line-height:1;
+ font-variant-numeric:tabular-nums;text-shadow:3px 3px 0 #050505}
+.hbot .n em{font-style:normal;font-size:1rem;font-family:JB;font-weight:700}
+.k3{display:flex;border:1px solid var(--bord);margin:12px 0 10px}
+.k{flex:1;padding:10px 4px;text-align:center;border-right:1px solid var(--bord)}
+.k:last-child{border-right:0}
+.k .v{font-family:CP,sans-serif;font-weight:700;font-size:1.38rem;line-height:1;font-variant-numeric:tabular-nums}
+.k .l{font-family:JB;font-weight:700;font-size:.54rem;letter-spacing:.1em;color:var(--t3);margin-top:5px;text-transform:uppercase}
+.gr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.sq{background:var(--surf);border:1px solid var(--bord);padding:10px 5px;text-align:center}
+.sq.on{border-color:var(--acc)}
+.sq .t{display:block;font-family:CP,sans-serif;font-weight:700;font-size:.92rem;text-transform:uppercase;line-height:1.1}
+.sq .s{display:block;font-family:JB;font-weight:700;font-size:.5rem;letter-spacing:.06em;color:var(--t3);margin-top:4px}
+.sq.on .s{color:var(--acc)}
+
+/* SAISIE */
+.fld{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--bord);padding:7px 0}
+.fld label{flex:1;font-family:JB;font-weight:700;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t2)}
+.fld input{width:96px;min-height:46px;background:var(--bg);border:2px solid var(--bord);color:var(--t1);
+ font-family:JB;font-weight:700;font-size:1.125rem;text-align:center}
+.fld input:focus{outline:none;border-color:var(--acc)}
+.fld input.warn{border-color:var(--al);color:var(--al)}
+.fld u{font-style:normal;text-decoration:none;font-family:JB;font-weight:700;font-size:.62rem;color:var(--t3);width:26px}
+
+/* SÉANCE */
+.sb{height:88px;position:relative;border-bottom:2px solid var(--bord);
+ background:url(ill_band.jpg) center 30%/cover no-repeat}
+.sb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.3),#050505)}
+.sbi{position:absolute;inset:0;z-index:2;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 9px;
+ display:flex;align-items:flex-end;gap:10px}
+.sbi h2{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mt{text-align:right;flex:0 0 auto}
+.mt .v{font-family:CP,sans-serif;font-weight:700;font-size:1.05rem;line-height:1;font-variant-numeric:tabular-nums}
+.mt .l{font-family:JB;font-weight:700;font-size:.5rem;letter-spacing:.1em;color:var(--t3);text-transform:uppercase}
+.pr{height:12px;background:var(--surf2);border-bottom:1px solid var(--bord)}
+.pr i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.ex{border:1px solid var(--bord);background:var(--surf);margin-bottom:9px}
+.ex.done{opacity:.46}.ex.open{border-left:4px solid var(--acc);background:var(--surf2)}
+.exh{width:100%;display:flex;align-items:center;gap:9px;padding:12px;text-align:left}
+.ix{font-family:CP,sans-serif;font-weight:700;font-size:.95rem;color:var(--t3);width:16px;flex:0 0 auto}
+.ex.open .ix{color:var(--acc)}.ex.done .ix{color:var(--ok)}
+.exn{flex:1;min-width:0}
+.exn b{display:block;font-family:CP,sans-serif;font-weight:700;font-size:.92rem;line-height:1.2;text-transform:uppercase}
+.exn em{display:block;font-style:normal;font-family:JB;font-weight:700;font-size:.56rem;letter-spacing:.1em;
+ color:var(--t3);margin-top:3px;text-transform:uppercase}
+.cnt{font-family:JB;font-weight:700;font-size:.78rem;color:var(--t3);flex:0 0 auto}
+.bd{border-top:1px solid var(--bord);padding:12px}
+.vd{border-left:3px solid var(--acc);padding-left:11px;margin-bottom:12px}
+.vd .h{font-family:JB;font-weight:700;font-size:.6rem;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.vd .v{font-size:.875rem;line-height:1.35;margin-top:4px}
+.vd .w{font-size:.76rem;color:var(--t2);margin-top:4px}
+.tgt{display:flex;align-items:center;gap:9px;border:1px solid var(--bord);padding:9px 11px;margin-bottom:11px;background:var(--bg)}
+.tgt label{flex:1;font-family:JB;font-weight:700;font-size:.58rem;letter-spacing:.1em;color:var(--t3);text-transform:uppercase;line-height:1.3}
+.tgt input{width:82px;min-height:44px;background:var(--surf2);border:2px solid var(--bord);color:var(--t1);
+ font-family:JB;font-weight:700;font-size:1.12rem;text-align:center}
+.tgt input:focus{outline:none;border-color:var(--acc)}
+.wu{display:flex;align-items:baseline;gap:9px;padding:4px 0}
+.wu .p{font-family:JB;font-weight:700;font-size:.58rem;color:var(--t3);width:30px}
+.wu .kg{font-family:CP,sans-serif;font-weight:700;font-size:1.16rem;font-variant-numeric:tabular-nums}
+.wu .r{font-size:.76rem;color:var(--t2)}
+.sr{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid var(--bord);flex-wrap:wrap}
+.sr:last-of-type{border-bottom:0}
+.tg{font-family:JB;font-weight:700;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;width:54px;flex:0 0 auto;color:var(--acc)}
+.tg.b{color:var(--t2)}.tg.a{color:var(--t3)}
+.rg{font-family:JB;font-weight:700;font-size:.64rem;color:var(--t3);width:32px;flex:0 0 auto}
+.ipw{flex:1;display:flex;gap:5px;min-width:0}
+.ipw input{width:100%;min-width:0;min-height:46px;background:var(--bg);border:2px solid var(--bord);color:var(--t1);
+ font-family:JB;font-weight:700;font-size:1.12rem;text-align:center}
+.ipw input::placeholder{font-size:.72rem;letter-spacing:.08em;color:var(--t3)}
+.ipw input:focus{outline:none;border-color:var(--acc)}
+.ipw input.ok{border-color:var(--ok)}
+.go{width:44px;min-height:46px;border:2px solid var(--bord);background:var(--bg);color:var(--t3);flex:0 0 auto;
+ font-family:CP,sans-serif;font-weight:700;font-size:1rem}
+.go.on{background:var(--ok);border-color:var(--ok);color:#042113}
+.hw{flex-basis:100%;font-family:JB;font-weight:500;font-size:.6rem;color:var(--t3);padding-left:60px;margin-top:-2px}
+.film{width:100%;margin-top:11px;min-height:44px;border:1px dashed var(--bord);font-family:JB;font-weight:700;
+ font-size:.62rem;letter-spacing:.1em;color:var(--t3);text-transform:uppercase}
+.film.on{border-style:solid;border-color:var(--acc);color:var(--acc)}
+.fm{display:flex;gap:6px;margin-bottom:11px;flex-wrap:wrap}
+.fb{flex:1;min-width:62px;min-height:44px;border:1px solid var(--bord);background:var(--bg);
+ font-family:JB;font-weight:700;font-size:.62rem;letter-spacing:.08em;color:var(--t2);text-transform:uppercase}
+.fb.on{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+textarea{width:100%;background:var(--bg);border:1px solid var(--bord);color:var(--t1);padding:10px;
+ font-family:JB;font-weight:500;font-size:.82rem;resize:vertical;min-height:66px}
+textarea:focus{outline:none;border-color:var(--acc)}
+.msg{margin-top:10px;font-size:.78rem;text-align:center;color:var(--t2)}
+.msg.err{color:var(--al)}.msg.ok{color:var(--ok)}
+
+/* TIMER */
+.tm{position:fixed;left:0;right:0;bottom:0;background:var(--surf);border-top:2px solid var(--acc);
+ padding:11px 12px calc(11px + env(safe-area-inset-bottom,0px));display:none;z-index:50;max-width:560px;margin:0 auto}
+.tm.on{display:block}
+.tm .i{display:flex;align-items:center;gap:12px}
+.tn{font-family:CP,sans-serif;font-weight:700;font-size:2.2rem;line-height:.95;min-width:92px;font-variant-numeric:tabular-nums}
+.tn.z{color:var(--ok)}
+.tmm{flex:1;min-width:0}
+.tmm .a{font-family:JB;font-weight:700;font-size:.62rem;letter-spacing:.1em;color:var(--t3);text-transform:uppercase}
+.tb{height:12px;background:var(--surf2);border:1px solid var(--bord);margin-top:6px}
+.tb i{display:block;height:100%;background:var(--acc)}
+.tsk{min-height:44px;padding:0 12px;border:1px solid var(--bord);background:var(--bg);
+ font-family:JB;font-weight:700;font-size:.66rem;letter-spacing:.1em;color:var(--t2);text-transform:uppercase;flex:0 0 auto}
+
+/* PROGRESSION / BARRES */
+.mb{margin:9px 0}
+.mb .r1{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.mb .nmx{font-family:JB;font-weight:700;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--t2)}
+.mb .vx{font-family:JB;font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--surf2);border:1px solid var(--bord)}
+.bar i{display:block;height:100%;background:var(--acc)}
+.bar i.over{background:var(--al)}.bar i.good{background:var(--ok)}
+
+/* CALENDRIER */
+.blk{border:1px solid var(--bord);background:var(--surf);padding:12px;margin-bottom:9px}
+.blk.now{border-left:4px solid var(--acc);background:var(--surf2)}
+.blk .t{font-family:CP,sans-serif;font-weight:700;font-size:1rem;text-transform:uppercase}
+.blk .w{font-family:JB;font-weight:700;font-size:.58rem;letter-spacing:.1em;color:var(--t3);margin-top:3px;text-transform:uppercase}
+.blk.now .w{color:var(--acc)}
+.blk p{font-size:.78rem;color:var(--t2);margin-top:7px;line-height:1.4}
+pre.cp{background:var(--surf2);border:1px solid var(--bord);padding:10px;font-size:.66rem;
+ white-space:pre-wrap;word-break:break-all;max-height:170px;overflow:auto;margin-top:9px;font-family:JB}
+.meal{border-bottom:1px solid var(--bord);padding:9px 0}
+.meal:last-child{border-bottom:0}
+.meal .h{display:flex;justify-content:space-between;align-items:baseline}
+.meal .h b{font-family:CP,sans-serif;font-weight:700;font-size:.88rem;text-transform:uppercase}
+.meal .h span{font-family:JB;font-weight:700;font-size:.78rem;color:var(--acc);font-variant-numeric:tabular-nums}
+.meal ul{margin:6px 0 0;padding:0;list-style:none}
+.meal li{display:flex;justify-content:space-between;font-size:.72rem;color:var(--t2);padding:2px 0}
+.meal li span{color:var(--t3);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== ACCUEIL ===== -->
+<div class="view p0" id="v-home">
+  <div class="hero">
+    <div class="htop"><span class="lbl" style="color:var(--acc)" id="h-date">—</span>
+      <span class="bad" id="h-delta" style="color:var(--ok)">—</span></div>
+    <div class="hbot"><div class="lbl s">Pesée du jour</div>
+      <div class="n" id="h-poids">—<em> KG</em></div></div>
+  </div>
+  <div class="pad">
+    <div class="k3">
+      <div class="k"><div class="v" id="h-k1">—</div><div class="l">kcal palier</div></div>
+      <div class="k"><div class="v" id="h-k2">—</div><div class="l">g protéines</div></div>
+      <div class="k"><div class="v" id="h-k3">—</div><div class="l">jours scène</div></div>
+    </div>
+    <div class="card act" id="h-verdict"></div>
+    <button class="btn" id="h-go">—</button>
+    <div class="gr" id="h-grid"></div>
+    <div class="sec">Données</div>
+    <button class="btn gh" id="h-exp">Exporter pour Claude</button>
+    <button class="btn gh" id="h-imp">Importer un export</button>
+    <div style="display:flex;gap:7px">
+      <button class="btn gh" id="h-son" style="margin:0 0 10px">Son</button>
+      <button class="btn gh" id="h-veille" style="margin:0 0 10px">Écran</button>
+    </div>
+    <pre class="cp" id="h-out" hidden></pre>
+    <p class="lbl s" id="h-note" style="text-align:center;margin-top:8px">—</p>
+  </div>
+</div>
+
+<!-- ===== SÉANCE ===== -->
+<div class="view p0" id="v-sess" hidden>
+  <div id="s-pick">
+    <div class="pad" style="padding-top:calc(18px + env(safe-area-inset-top,0px))">
+      <h2>Choisir la séance</h2>
+      <div class="gr" id="s-grid" style="margin-top:12px"></div>
+    </div>
+  </div>
+  <div id="s-run" hidden>
+    <div class="sb"><div class="sbi"><h2 id="s-title">—</h2>
+      <div class="mt"><div class="v" id="s-dur">0:00</div><div class="l">durée</div></div>
+      <div class="mt"><div class="v" id="s-ton">0</div><div class="l">kg levés</div></div></div></div>
+    <div class="pr"><i id="s-pb"></i></div>
+    <div class="pad" style="padding-top:12px">
+      <div id="s-list"></div>
+      <div class="card" style="margin-top:12px">
+        <div class="lbl" style="color:var(--acc)">Fin de séance</div>
+        <div class="fm" id="s-forme" style="margin-top:9px"></div>
+        <textarea id="s-note" placeholder="Note : sommeil, travail, machine changée, sensation…"></textarea>
+        <button class="btn" id="s-save">Terminer la séance</button>
+        <button class="btn gh" id="s-quit" style="margin-top:0">Quitter sans enregistrer</button>
+        <p class="msg" id="s-msg"></p>
+      </div>
+    </div>
+  </div>
+  <div id="s-recap" hidden class="pad" style="padding-top:calc(24px + env(safe-area-inset-top,0px))">
+    <div class="lbl" style="color:var(--acc)" id="r-kick">Séance terminée</div>
+    <h2 style="font-size:2.1rem;margin-top:5px" id="r-title">—</h2>
+    <div class="k3" id="r-k3"></div>
+    <div id="r-cards"></div>
+    <button class="btn" id="r-done">Retour</button>
+  </div>
+</div>
+
+<!-- ===== NUTRITION ===== -->
+<div class="view" id="v-nut" hidden>
+  <div style="padding-top:calc(18px + env(safe-area-inset-top,0px))">
+    <span class="lbl s" id="n-date">—</span>
+    <h2 style="margin-top:4px">Nutrition</h2>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="lbl" style="color:var(--acc)">Saisie du jour</div>
+    <div class="fld"><label>Poids du matin</label><input id="n-poids" type="number" inputmode="decimal" step="0.1"><u>kg</u></div>
+    <div class="fld"><label>Calories</label><input id="n-kcal" type="number" inputmode="numeric"><u>kcal</u></div>
+    <div class="fld"><label>Protéines</label><input id="n-prot" type="number" inputmode="numeric"><u>g</u></div>
+    <div class="fld"><label>Glucides</label><input id="n-gluc" type="number" inputmode="numeric"><u>g</u></div>
+    <div class="fld"><label>Lipides</label><input id="n-lip" type="number" inputmode="numeric"><u>g</u></div>
+    <div class="fld"><label>Pas</label><input id="n-pas" type="number" inputmode="numeric"><u></u></div>
+    <div class="fld"><label>Tour de taille</label><input id="n-taille" type="number" inputmode="decimal" step="0.1"><u>cm</u></div>
+    <button class="btn" id="n-save">Enregistrer la journée</button>
+    <p class="msg" id="n-msg"></p>
+  </div>
+  <div class="sec">Face au palier</div>
+  <div class="card" id="n-bars"></div>
+  <div class="sec">Moyenne du palier</div>
+  <div class="card" id="n-moy"></div>
+  <div class="sec">Repas type · 2200 kcal</div>
+  <div class="card" id="n-repas"></div>
+</div>
+
+<!-- ===== CALENDRIER ===== -->
+<div class="view" id="v-cal" hidden>
+  <div style="padding-top:calc(18px + env(safe-area-inset-top,0px))">
+    <span class="lbl s">Men's Physique · 26 septembre 2027</span>
+    <h2 style="margin-top:4px" id="c-count">—</h2>
+  </div>
+  <div class="card act" style="margin-top:12px" id="c-now"></div>
+  <div class="sec">Les quatre blocs</div>
+  <div id="c-blocks"></div>
+  <div class="sec">Règles qui ne bougent pas</div>
+  <div class="card" id="c-rules"></div>
+</div>
+
+<div class="nav">
+  <button class="nv on" data-v="home">Accueil</button>
+  <button class="nv" data-v="sess">Séance</button>
+  <button class="nv" data-v="nut">Nutrition</button>
+  <button class="nv" data-v="cal">Calendrier</button>
+</div>
+</div>
+
+<div class="tm" id="tm"><div class="i">
+  <div class="tn" id="tn">0:00</div>
+  <div class="tmm"><div class="a" id="tl">Repos</div><div class="tb"><i id="tf"></i></div></div>
+  <button class="tsk" id="tsk">Passer</button>
+</div></div>
+
+<script src="app.js"></script>
+</body>
+</html>
