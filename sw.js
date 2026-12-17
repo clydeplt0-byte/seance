@@ -1,4 +1,4 @@
-var CACHE="seance-c1-v1";
+var CACHE="seance-c1-v2";
 var FILES=["./","./index.html","./app.js","./manifest.json","./data.json",
  "./ill_hero.jpg","./ill_band.jpg","./icon-192.png","./icon-512.png",
  "./f/chakra-petch-700.woff2","./f/jetbrains-mono-500.woff2","./f/jetbrains-mono-700.woff2"];
