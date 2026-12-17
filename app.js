@@ -522,4 +522,12 @@ function boot(){
 }
 boot();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+$("h-exp").onclick=function(){
+ var j=JSON.stringify({seances:seances,jours:jours,palier:palier});
+ var nm="seance-"+iso(new Date())+".json";
+ var b=new Blob([j],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
+ a.href=u;a.download=nm;document.body.appendChild(a);a.click();
+ setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u)},1500);
+ $("h-out").hidden=true;$("h-note").textContent="Fichier "+nm+" telecharge";
+};
 })();
